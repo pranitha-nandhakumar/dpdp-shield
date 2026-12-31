@@ -1,0 +1,48 @@
+services:
+  mongo:
+    image: mongo:8.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?run scripts/setup-env.sh}
+    # A replica set with authentication needs a key file.
+    entrypoint:
+      - bash
+      - -c
+      - |
+        [ -f /data/configdb/key ] || openssl rand -base64 756 > /data/configdb/key
+        chmod 400 /data/configdb/key && chown mongodb:mongodb /data/configdb/key
+        exec docker-entrypoint.sh mongod --replSet rs0 --bind_ip_all --keyFile /data/configdb/key
+    volumes: [mongo-data:/data/db, mongo-config:/data/configdb]
+    networks: [internal]
+    healthcheck:
+      test: >
+        mongosh --quiet -u "$$MONGO_INITDB_ROOT_USERNAME" -p "$$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin
+        --eval "try { rs.status() } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'mongo:27017'}]}) }; if (!db.hello().isWritablePrimary) quit(1)"
+      interval: 5s
+      timeout: 10s
+      retries: 20
+  ai-service:
+    build: ./ai-service
+    networks: [internal]   # no published port and no internet access
+    read_only: true
+    tmpfs: [/tmp]
+  backend:
+    build: ./backend
+    environment:
+      PORT: 4000
+      MONGODB_URI: mongodb://${MONGO_ROOT_USER}:${MONGO_ROOT_PASSWORD}@mongo:27017/dpdp_shield?authSource=admin&replicaSet=rs0
+      AI_SERVICE_URL: http://ai-service:8000
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:5173}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      TOKEN_TTL_HOURS: ${TOKEN_TTL_HOURS:-24}
+    ports: ["127.0.0.1:${BACKEND_PORT:-4000}:4000"]
+    depends_on:
+      mongo: {condition: service_healthy}
+      ai-service: {condition: service_started}
+    networks: [internal, edge]
+networks:
+  internal: {internal: true}
+  edge: {}
+volumes:
+  mongo-data:
+  mongo-config:

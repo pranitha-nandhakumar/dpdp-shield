@@ -1,0 +1,101 @@
+{
+  "version": "1.0.0",
+  "seed": 20261231,
+  "synthetic": true,
+  "offsets": "unicode_code_points",
+  "sha256": {
+    "train/train.jsonl": "1f502e3774fccebb921d433d70a211cbb20d93a17c3d00f18c078d9609dcfcaf",
+    "validation/validation.jsonl": "6e3b7163449b9cfa42862e0eda457fca658a8c1e6a6c9e6a84b1b81dac432b3e",
+    "test/test.jsonl": "47ab9ecfcc9f0e5577c82649adc38af2e63fffa65ff033e9bb7af262e5e28cd1",
+    "challenge/tanglish.jsonl": "d9ccc1063d180dcc2fccabca4f0ea613b3cf4e0a98920f55ef0586706b5d720c"
+  },
+  "stats": {
+    "train": {
+      "samples": 900,
+      "families": 130,
+      "negative_samples": 198,
+      "categories": {
+        "aadhaar": 102,
+        "ambiguous": 90,
+        "email": 102,
+        "mixed": 150,
+        "negative": 150,
+        "pan": 102,
+        "phone": 102,
+        "upi": 102
+      },
+      "languages": {
+        "devanagari": 178,
+        "english": 181,
+        "hinglish": 180,
+        "informal_hinglish": 179,
+        "mixed": 182
+      },
+      "entities": {
+        "AADHAAR": 161,
+        "EMAIL": 177,
+        "PAN": 181,
+        "PHONE": 191,
+        "UPI_ID": 152
+      }
+    },
+    "validation": {
+      "samples": 300,
+      "families": 40,
+      "negative_samples": 62,
+      "categories": {
+        "aadhaar": 34,
+        "ambiguous": 30,
+        "email": 34,
+        "mixed": 50,
+        "negative": 50,
+        "pan": 34,
+        "phone": 34,
+        "upi": 34
+      },
+      "languages": {
+        "devanagari": 61,
+        "english": 60,
+        "hinglish": 61,
+        "informal_hinglish": 58,
+        "mixed": 60
+      },
+      "entities": {
+        "AADHAAR": 44,
+        "EMAIL": 54,
+        "PAN": 64,
+        "PHONE": 86,
+        "UPI_ID": 50
+      }
+    },
+    "test": {
+      "samples": 300,
+      "families": 40,
+      "negative_samples": 62,
+      "categories": {
+        "aadhaar": 34,
+        "ambiguous": 30,
+        "email": 34,
+        "mixed": 50,
+        "negative": 50,
+        "pan": 34,
+        "phone": 34,
+        "upi": 34
+      },
+      "languages": {
+        "devanagari": 60,
+        "english": 61,
+        "hinglish": 59,
+        "informal_hinglish": 59,
+        "mixed": 61
+      },
+      "entities": {
+        "AADHAAR": 80,
+        "EMAIL": 34,
+        "PAN": 46,
+        "PHONE": 74,
+        "UPI_ID": 54
+      }
+    }
+  }
+}

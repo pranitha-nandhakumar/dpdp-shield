@@ -1,0 +1,141 @@
+{
+ "source": "train split v1.0.0",
+ "counts": {
+  "*:bare": [
+   223,
+   223
+  ],
+  "*:cue": [
+   632,
+   632
+  ],
+  "*:reference": [
+   7,
+   71
+  ],
+  "AADHAAR:bare": [
+   9,
+   9
+  ],
+  "AADHAAR:cue": [
+   152,
+   152
+  ],
+  "AADHAAR:format_only:grouped:bare": [
+   4,
+   4
+  ],
+  "AADHAAR:format_only:grouped:cue": [
+   104,
+   104
+  ],
+  "AADHAAR:format_only:grouped:reference": [
+   0,
+   16
+  ],
+  "AADHAAR:format_only:solid:bare": [
+   5,
+   5
+  ],
+  "AADHAAR:format_only:solid:cue": [
+   48,
+   48
+  ],
+  "AADHAAR:format_only:solid:reference": [
+   0,
+   5
+  ],
+  "AADHAAR:reference": [
+   0,
+   21
+  ],
+  "EMAIL:bare": [
+   71,
+   71
+  ],
+  "EMAIL:cue": [
+   99,
+   99
+  ],
+  "EMAIL:reference": [
+   7,
+   7
+  ],
+  "EMAIL:valid:-:bare": [
+   71,
+   71
+  ],
+  "EMAIL:valid:-:cue": [
+   99,
+   99
+  ],
+  "EMAIL:valid:-:reference": [
+   7,
+   7
+  ],
+  "PAN:bare": [
+   19,
+   19
+  ],
+  "PAN:cue": [
+   162,
+   162
+  ],
+  "PAN:format_only:-:bare": [
+   19,
+   19
+  ],
+  "PAN:format_only:-:cue": [
+   162,
+   162
+  ],
+  "PAN:format_only:-:reference": [
+   0,
+   25
+  ],
+  "PAN:reference": [
+   0,
+   25
+  ],
+  "PHONE:bare": [
+   69,
+   69
+  ],
+  "PHONE:cue": [
+   122,
+   122
+  ],
+  "PHONE:format_only:-:bare": [
+   69,
+   69
+  ],
+  "PHONE:format_only:-:cue": [
+   122,
+   122
+  ],
+  "PHONE:format_only:-:reference": [
+   0,
+   18
+  ],
+  "PHONE:reference": [
+   0,
+   18
+  ],
+  "UPI_ID:bare": [
+   55,
+   55
+  ],
+  "UPI_ID:cue": [
+   97,
+   97
+  ],
+  "UPI_ID:format_only:-:bare": [
+   55,
+   55
+  ],
+  "UPI_ID:format_only:-:cue": [
+   97,
+   97
+  ]
+ }
+}
